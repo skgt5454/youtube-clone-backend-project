@@ -5,8 +5,7 @@ import dns from "dns";
 dns.setServers(["8.8.8.8"]);
 connectDB().then(
     ()=>{app.listen(process.env.PORT || 2000,()=>{console.log(`server is running on : ${process.env.PORT||2000}`)})
-    
-    app.on("error",(error)=>{console.log(`the error is occured:${error}`)})}
+    app.on("error",(error)=>{console.log(`the error is occured:${error}`)})} // app.on listen the event
 ).catch((err)=>{console.log("error :", err)})
 
 
@@ -57,4 +56,10 @@ connectDB().then(
 //     }
 // })()
 
-
+// connectionInstance.connection.readyState – Connection ki current state.
+// readyState ki values
+// Value	Meaning
+// 0	Disconnected
+// 1	Connected
+// 2	Connecting
+// 3	Disconnecting
