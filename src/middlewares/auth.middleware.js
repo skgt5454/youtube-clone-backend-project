@@ -7,7 +7,7 @@ export const verifyJwt = asyncHandler(async(req,res,next)=>{ // yha res ka use a
      
     try {
         const token = req.cookies?.accessToken ||
-        req.header("Authorization")?.replace("Bearer ","")
+        req.header("Authorization")?.replace("Bearer ","") // bearer isliye htaya kyuki ye sirf btatata hai frontend ko ki backend ko token chahiye. to isko htane ke baad sirf token bchta h. aur ye token hme jwt.verify() me chahiye hota h
         if(!token){
             throw new ApiError(401,"unauthorized access request");
         }

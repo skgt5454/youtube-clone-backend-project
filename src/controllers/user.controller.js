@@ -95,10 +95,11 @@ const loginUser = asyncHandler(async (req, res) => {
         }, " User loggedIn successfully"))
 })
 const logoutUser = asyncHandler(async (req, res) => {
-    User.findByIdAndUpdate(
+    await User.findByIdAndUpdate(
         req.user._id,
         {
-            $unset: {
+            $unset: 
+            {
                 refreshToken: 1
             }
         },
@@ -167,25 +168,24 @@ const updateAccountDetails = asyncHandler(async (req, res) => {
         {
             $set:
             {
-                fullName,
+                fullName:fullName,
                 email: email
             }
         },
         {
             new: true
         }
-    ).select(-password)
+    ).select("-password -refreshToken")
     return res.status(200).json(new apiresponse(200, user, "account details update successfully"));
 })
 const updateUserAvatar = asyncHandler(async (req, res) => {
     console.log(req.file);
     const avatarlocalpath = req.file?.path
-
     if (!avatarlocalpath) { throw new ApiError(400, "avatar file is missing") }
 
     const avatar = await uploadOnCloudinary(avatarlocalpath);
 
-    if (!avatar.url) { throw new ApiError(400, "error while uploading the avatarlocalpath") }
+    if (!avatar.url) { throw new ApiError(400, "error while uploading the avatarlocalpath")}
     const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
@@ -197,7 +197,7 @@ const updateUserAvatar = asyncHandler(async (req, res) => {
             new: true
         }
 
-    ).select("-password")
+    ).select("-password -refreshToken")
     res.status(200).json(new apiresponse(200, user, "avatar file is successfully updated"));
 
 })
@@ -244,6 +244,7 @@ const getUserChannelProfile = asyncHandler(async (req, res) => {
     if (!username?.trim()) {
         throw new ApiError(400, "username is required")
     }
+    
     const channel = await User.aggregate([
         {
             $match: {
@@ -356,6 +357,7 @@ const getWatchHistory = asyncHandler(async (req, res) => {
 })
 
 export { registerUser, loginUser, logoutUser, refreshAccessToken, updateAccountDetails, getcurrentUser, changeCurrentPassword, updateUserAvatar, oldAvatarDeleted, updateUserCoverImage, getUserChannelProfile, getWatchHistory }
+
 // Request
 //    ↓
 // upload.fields()

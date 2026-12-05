@@ -25,15 +25,22 @@ const userSchema = new Schema({
         required:true,
         trim:true
     },
-    avatar:
-    {
-        type:String,
-        require:true
+   avatar:{
+    url: {
+        type: String
+    },
+    public_id: {
+        type: String
+    }
     },
     coverImage:
-    {
-        type:String,
-
+    { 
+        url:{
+        type: String
+           },
+       public_id:{
+        type: String
+         }
     },
     password:
     {
